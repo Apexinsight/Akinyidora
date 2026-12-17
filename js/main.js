@@ -1,0 +1,13 @@
+const pages=[["index.html#home","Home"],["index.html#services","Services"],["index.html#about","About"],["index.html#contact","Contact"]];
+const here=location.pathname.split("/").pop()||"index.html";
+const activePage=here==="services.html"?"index.html#services":here==="about.html"?"index.html#about":here==="contact.html"?"index.html#contact":"index.html#home";
+document.querySelector("header").innerHTML=`<div class="wrap bar"><a class="logo" href="index.html#home">Veritique <i>PR Advisory</i></a><button class="menu" aria-label="Menu" aria-expanded="false">Menu</button><nav>${pages.map(p=>`<a href="${p[0]}" class="${p[0]==activePage?"on":""}">${p[1]}</a>`).join("")}<a class="btn" href="index.html#contact">Book a consultation</a></nav></div>`;
+document.querySelector("footer").innerHTML=`<div class="wrap"><div class="g"><div><h4>Veritique PR Advisory</h4><p>Research-driven communication for organizations that need to be heard, trusted and understood. Social media, PR, crisis communication, brand strategy and research.</p></div><div><h4>Explore</h4>${pages.map(p=>`<a href="${p[0]}">${p[1]}</a>`).join("")}</div><div><h4>Contact</h4><a href="https://mail.google.com/mail/?view=cm&fs=1&to=blessedbenwork%40gmail.com" target="_blank" rel="noopener noreferrer">blessedbenwork@gmail.com</a><a href="tel:0745670521">0745670521</a><a href="https://www.linkedin.com/in/blessed-ben-7144b1389" target="_blank" rel="noopener noreferrer">LinkedIn</a><span>Serving clients across Africa and beyond</span></div></div><div class="copy">&copy; ${new Date().getFullYear()} Veritique PR Advisory. All rights reserved.</div></div>`;
+const m=document.querySelector(".menu"),n=document.querySelector("nav");
+m.onclick=()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",o)};
+setTimeout(()=>document.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%"),350);
+const f=document.querySelector("#enquiry");
+if(f)f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);
+const composeUrl=`https://mail.google.com/mail/?view=cm&fs=1&to=blessedbenwork%40gmail.com&su=${encodeURIComponent("Enquiry: "+d.get("service"))}&body=${encodeURIComponent(`Name: ${d.get("name")}\nOrganization: ${d.get("org")}\nEmail: ${d.get("email")}\n\n${d.get("msg")}`)}`;
+window.location.href=composeUrl;
+document.querySelector("#sent").textContent="Opening a Gmail draft with your message. Review and send it from Gmail."};
